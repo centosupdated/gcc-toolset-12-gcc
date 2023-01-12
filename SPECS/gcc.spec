@@ -147,7 +147,7 @@
 Summary: GCC version 12
 Name: %{?scl_prefix}gcc
 Version: %{gcc_version}
-Release: %{gcc_release}.2%{?dist}
+Release: %{gcc_release}.4%{?dist}
 # libgcc, libgfortran, libgomp, libstdc++ and crtstuff have
 # GCC Runtime Exception.
 License: GPLv3+ and GPLv3+ with exceptions and GPLv2+ with exceptions and LGPLv2+ and BSD
@@ -352,6 +352,8 @@ Patch12: gcc12-pr105551.patch
 Patch13: gcc12-libtsan-s390x.patch
 # This has been backported to GCC 12, so eventually we can drop it.
 Patch14: gcc12-pr105991.patch
+# For DTS 12.0.z.
+Patch15: gcc12-detect-sapphirerapids.patch
 
 Patch100: gcc12-fortran-fdec-duplicates.patch
 Patch101: gcc12-fortran-flogical-as-integer.patch
@@ -730,6 +732,7 @@ so that there cannot be any synchronization problems.
 %patch12 -p0 -b .pr105551~
 %patch13 -p0 -b .libtsan-s390x~
 %patch14 -p1 -b .pr105991~
+%patch15 -p1 -b .detect-spr~
 
 %if 0%{?rhel} >= 6
 %patch100 -p1 -b .fortran-fdec-duplicates~
@@ -2957,6 +2960,9 @@ fi
 %endif
 
 %changelog
+* Thu Dec  1 2022 Marek Polacek <polacek@redhat.com> 12.1.1-3.4
+- fix Sapphire Rapids detection in host_detect_local_cpu (#2150131)
+
 * Fri Jul  8 2022 Marek Polacek <polacek@redhat.com> 12.1.1-3.2
 - recognize PLUS and XOR forms of rldimi (PR target/105991, #2095789)
 
